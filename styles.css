@@ -1,198 +1,102 @@
-/* charity: water Brand Colors & Fonts
+:root {
+  --brand-yellow: #FFC907;
+  --ink: #222222;
+  --ink-soft: #555555;
+  --paper: #ffffff;
+  --cloud: #f5f6f7;
+  --link: #0a66c2;
+}
 
-Primary Colors:
-- Yellow:     #FFC907
-- Blue:       #2E9DF7
-
-Secondary Colors:
-- Light Blue: #8BD1CB
-- Green:      #4FCB53
-- Orange:     #FF902A
-- Red:        #F5402C
-- Dark Green: #159A48
-- Pink:       #F16061
-
-Fonts:
-- Proxima Nova
-- Avenir
-
-*/
-
-/* 
-  Charity: Water Landing Page Styles
-  This CSS uses the provided color palette and beginner-friendly styles.
-*/
-
-/* Set up the main font and background color for the whole page */
-body {
-  background-color: #f4f8fb; /* Soft light blue for a fresh look */
-  font-family: 'Avenir', 'Proxima Nova', Arial, sans-serif;
+* { box-sizing: border-box; }
+html, body {
   margin: 0;
   padding: 0;
-  color: #222;
+  /* Use Proxima Nova for all body text, with fallbacks for browsers that don't have it */
+  font-family: 'Proxima Nova', 'Avenir', Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
 }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; }
 
-/* Add a slight shadow and rounded corners to each section for depth */
-section {
-  background: #fff; /* White background for sections */
-  border-radius: 12px; /* Rounded corners */
-  box-shadow: 0 2px 8px rgba(46, 157, 247, 0.07); /* Soft blue shadow */
-  margin: 24px 10px; /* Space between sections */
-  padding: 24px 16px;
+/* Use Georgia for headings */
+h1, h2, h3, h4, h5, h6 { font-family: Georgia, serif; }
+
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(255,255,255,0.96);
+  border-bottom: 1px solid #e8e8e8;
+  backdrop-filter: saturate(180%) blur(6px);
 }
-
-/* Hero Section Styles */
-.hero {
-  position: relative; /* Needed for overlay */
-  /* Set a background image that covers the whole section */
-  background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1500&q=80');
-  background-size: cover;      /* Make the image cover the whole area */
-  background-position: center; /* Center the image */
-  background-repeat: no-repeat;
-  color: #fff;                 /* White text for contrast */
-  text-align: center;          /* Center the text */
-  padding: 60px 20px;          /* Add space above and below */
-  border-radius: 0 0 16px 16px; /* Only round bottom corners */
-
-  /* Add a dark overlay for better text readability */
-  /* This uses a simple linear-gradient overlay */
-  background-blend-mode: darken;
-  background-color: rgba(46, 157, 247, 0.45); /* Blue overlay */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .5px; }
+.brand-logo {
+/* Use Georgia font for the 'charity: water' text in the header */
+.brand span:last-child {
+  font-family: Georgia, serif;
 }
-
-/* Make the headline bold and modern */
-.hero h1 {
-  font-size: 2.5em;
-  font-weight: bold;
-  letter-spacing: 1px;
-  margin-bottom: 15px;
-  text-shadow: 0 2px 8px rgba(0,0,0,0.15); /* Soft shadow for readability */
-}
-
-/* Style the subheadline */
-.hero p {
-  font-size: 1.2em;
-  margin-top: 0;
-  text-shadow: 0 1px 4px rgba(0,0,0,0.12);
-}
-
-/* Story Section Styles */
-.story {
-  background-color: #8BD1CB; /* Secondary Light Blue */
-  color: #222;
-  text-align: center;
-  padding: 30px 20px;
-}
-
-/* Add accent color to section headings */
-h2 {
-  color: #2E9DF7; /* Primary blue */
-  margin-top: 0;
-  font-weight: bold;
-}
-
-/* Call-to-Action Section Styles */
-.call-to-action {
-  background-color: #FFC907; /* Primary Yellow */
-  color: #222;
-  text-align: center;
-  padding: 30px 20px;
-}
-
-/* Style the impact story image */
-.impact-image {
-  width: 100%;
-  max-width: 320px;
-  border-radius: 10px;
-  margin-bottom: 16px;
-  box-shadow: 0 2px 8px rgba(46, 157, 247, 0.10);
-}
-
-/* Donate Button Styles */
-.donate-button {
-  display: inline-block;
-  background-color: #4FCB53; /* Green */
-  color: #fff;
-  padding: 14px 32px;
-  text-decoration: none;
+  width: 26px;
+  height: 26px;
   border-radius: 6px;
-  font-weight: bold;
-  font-size: 1.1em;
-  margin-top: 18px;
-  box-shadow: 0 2px 8px rgba(79, 203, 83, 0.10);
-  transition: background 0.3s, transform 0.2s;
-  border: none;
-  cursor: pointer;
+  /* No background color, just the image */
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  line-height: 1;
+  font-weight: 900;
 }
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+.btn { display: inline-block; padding: 12px 18px; border-radius: 999px; font-weight: 700; border: 2px solid transparent; transition: transform .05s ease, background .2s ease, border-color .2s ease; }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--brand-yellow); }
+.btn-primary:hover { filter: brightness(.95); }
+.btn-outline { background: transparent; border-color: #dadada; }
 
-/* Change button color when hovered */
-.donate-button:hover {
-  background-color: #159A48; /* Dark Green */
-  transform: translateY(-2px) scale(1.04); /* Slight lift */
+.hero {
+  /* The hero section uses a local image from the img folder */
+  position: relative; min-height: 72vh; display: grid; place-items: stretch; color: #fff;
+  background: #333 url('img/Zimbabwe_2022_CG-7529.jpg') center/cover no-repeat;
 }
-
-/* Add some spacing between sections */
-section {
-  margin-bottom: 20px;
+.hero::after {
+  /* No gradient overlay, hero image stays bright */
+  content: "";
+  display: none;
 }
-
-/* 
-  Media Queries for Responsive Design
-  Media queries help make your website look good on different screen sizes,
-  like phones (small screens) and computers (large screens).
-*/
-
-/* This media query applies styles when the screen is 600px wide or less (like on most phones) */
-@media (max-width: 600px) {
-  /* Make hero section padding smaller on small screens */
-  .hero {
-    padding: 32px 8px;
-    font-size: 1em;
-  }
-
-  /* Make headline font size smaller so it fits on small screens */
-  .hero h1 {
-    font-size: 1.4em;
-  }
-
-  /* Make subheadline font size smaller */
-  .hero p {
-    font-size: 1em;
-  }
-
-  /* Make story and call-to-action sections have less padding */
-  .story,
-  .call-to-action,
-  .donation-section {
-    padding: 14px 8px;
-  }
-
-  /* Make impact story image smaller and stack above the text */
-  .impact-content {
-    display: block; /* Stack items vertically */
-    text-align: center;
-  }
-
-  .impact-image {
-    width: 90%;    /* Make image take up most of the width */
-    max-width: 220px;
-  }
+.hero-inner { position: relative; z-index: 1; }
+.hero-content {
+  /* Move hero text further left so it sits over the house and avoids people */
+  max-width: 700px;
+  padding: 45vh 0 12vh 0px;
+  text-align: left ;
+  margin-left: 0px;
 }
+.eyebrow { font-size: 14px; text-transform: uppercase; letter-spacing: .12em; opacity: .9; }
+.hero h1 { font-size: clamp(38px, 6vw, 72px); line-height: 1.02; margin: 10px 0 10px; font-weight: 800; }
+.hero p { font-size: clamp(16px, 2.2vw, 18px); line-height: 1.6; color: #f0f0f0; margin: 10px 0 30px; }
 
-/* This media query applies styles when the screen is wider than 600px (like on tablets and computers) */
-@media (min-width: 601px) {
-  /* Show image and text side by side in the impact story */
-  .impact-content {
-    display: flex;           /* Place items in a row */
-    align-items: center;     /* Vertically center items */
-    justify-content: center; /* Center the whole group */
-    gap: 28px;               /* Space between image and text */
-    text-align: left;
-    max-width: 800px;
-    margin: 0 auto;
-  }
+.cta-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 
-  .impact-image {
-    width: 300px;
-  }
+.proofbar { background: var(--cloud); border-top: 1px solid #ebedf0; border-bottom: 1px solid #ebedf0; }
+.proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 24px 0; }
+.proof { text-align: center; }
+.proof strong { display: block; font-size: 28px; }
+.proof span { color: var(--ink-soft); }
+
+.how { padding: 70px 0; }
+.how h2 { font-size: clamp(28px, 4vw, 42px); margin: 0 0 16px; }
+.how p.lead { color: var(--ink-soft); max-width: 760px; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 28px; }
+.card { background: var(--paper); border: 1px solid #ececec; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.card img { aspect-ratio: 16/9; object-fit: cover; }
+.card .pad { padding: 16px; }
+.card h3 { margin: 0 0 8px; font-size: 18px; }
+.card p { margin: 0; color: var(--ink-soft); }
+
+footer { background: #111; color: #ddd; padding: 36px 0; margin-top: 50px; }
+footer a { color: #ddd; }
+
+@media (max-width: 900px) {
+  .proof-grid, .steps { grid-template-columns: 1fr; }
+  .hero { min-height: 68vh; }
 }

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>charity: water — Clean water. Zero guesswork.</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#" class="brand" aria-label="charity: water home">
+        <span class="brand-logo" aria-hidden="true">
+          <img src="img/water-can-transparent.png" alt="charity: water logo" style="width:26px; height:26px; border-radius:6px; display:inline-block; vertical-align:middle;">
+        </span>
+        <span>charity: water</span>
+      </a>
+      <nav class="nav-actions">
+        <a class="btn btn-outline" href="#how">How it works</a>
+        <a class="btn btn-primary" href="#join" aria-label="Give">Give 💧</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" role="img" aria-label="Smiling mother with clean drinking water (placeholder image)">
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <div class="eyebrow">Transparent impact</div>
+        <h1>
+          Clean water<br />
+          Zero guesswork
+        </h1>
+        <p>charity: water directs every public dollar to the field and shows exactly where it goes through transparent, GPS-verified updates.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" id="join" href="#how">Join Today</a>
+          <a class="btn btn-outline" href="#learn">See how your gift works</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="proofbar">
+    <div class="container">
+      <div class="proof-grid" aria-label="Impact at a glance">
+        <div class="proof">
+          <strong>100%</strong>
+          <span>of public donations fund water projects</span>
+        </div>
+        <div class="proof">
+          <strong>GPS</strong>
+          <span>project locations verified and shared</span>
+        </div>
+        <div class="proof">
+          <strong>+ Clean</strong>
+          <span>audits posted with every campaign</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how container" id="how">
+    <h2 id="learn">How your support becomes clean water</h2>
+    <p class="lead">We keep it simple and accountable from start to finish. Replace images and copy with your own when you’re ready.</p>
+
+    <div class="steps">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1498887960847-2a5e46312788?q=80&w=1200&auto=format&fit=crop" alt="Donations funding field work (placeholder)" />
+        <div class="pad">
+          <h3>1) Every dollar to the field</h3>
+          <p>Public donations are directed to water projects while operations are funded separately.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop" alt="GPS verification (placeholder)" />
+        <div class="pad">
+          <h3>2) Transparent tracking</h3>
+          <p>Projects are tracked with GPS coordinates and progress updates you can follow.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1200&auto=format&fit=crop" alt="Community with clean water (placeholder)" />
+        <div class="pad">
+          <h3>3) Lasting impact</h3>
+          <p>Local partners build, maintain, and report on solutions so clean water keeps flowing.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; gap:20px; align-items:center; justify-content:space-between; flex-wrap:wrap;">
+      <p style="margin:0;">© <span id="y"></span> charity: water — Clean water. Zero guesswork.</p>
+      <p style="margin:0;">
+        <a href="#">Privacy</a> • <a href="#">FAQs</a> • <a href="#">Contact</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
